@@ -1,0 +1,27 @@
+#!name=微信视频号下载器
+#!desc=在微信 PC 客户端视频号页面添加下载按钮，支持加密视频解密下载
+#!author=fqx (Surge 移植), ltaoo (原项目)
+#!homepage=https://github.com/fqx/wechat_channels_sgmodule
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/WeChat.png
+
+[General]
+# Surge 模块配置
+
+[Rule]
+# 无需额外规则
+
+[URL Rewrite]
+# 无需 URL 重写
+
+[Map Local]
+# 无需本地映射
+
+[MITM]
+hostname = %APPEND% channels.weixin.qq.com, res.wx.qq.com
+
+[Script]
+# HTML 注入 - 向视频号页面注入下载脚本和回调函数
+wx_channels_html = type=http-response, pattern=^https://channels\.weixin\.qq\.com/, requires-body=1, max-size=2097152, script-path=scripts/inject_html.js
+
+# JS 修改 - 修改 res.wx.qq.com 的 JS 文件，注入事件触发代码
+wx_js_modify = type=http-response, pattern=^https://res\.wx\.qq\.com/t/wx_fed/finder/web/web-finder/res/js/.+\.js, requires-body=1, max-size=5242880, script-path=scripts/modify_js.js
