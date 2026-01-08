@@ -1,6 +1,6 @@
 # 微信视频号下载器 - Surge 模块
 
-在微信 PC 客户端视频号页面添加下载按钮，支持加密视频解密下载。
+在微信 macOS 客户端视频号页面添加下载按钮，支持加密视频解密下载。
 
 基于 [ltaoo/wx_channels_download](https://github.com/ltaoo/wx_channels_download) 移植。
 
@@ -14,7 +14,7 @@
 ## 使用
 
 1. 启动 Surge 并确认模块已启用
-2. 打开微信 PC 客户端 → 视频号
+2. 打开微信 macOS 客户端 → 视频号
 3. 播放视频，右下角会出现绿色下载按钮
 4. 点击按钮即可下载视频
 
